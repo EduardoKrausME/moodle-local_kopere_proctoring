@@ -1,5 +1,12 @@
 # Changelog
 
+## 4.1.1 - 2026-11-24
+
+- Corrected namespace header spacing in the MCP proctoring tools and services to comply with Moodle coding standards.
+- Updated release metadata; no runtime proctoring changes were identified between the published tags.
+
+**Comparison:** [4.1.0...4.1.1](https://github.com/EduardoKrausME/moodle-local_kopere_proctoring/compare/4.1.0...4.1.1)
+
 ## 4.1.0 - 2026-11-21
 
 - Added proctoring reports, blocked-attempt views and access-unlock services.
