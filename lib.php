@@ -88,44 +88,7 @@ function local_kopere_proctoring_myprofile_navigation(tree $tree, $user, $iscurr
  * @throws Exception
  */
 function local_kopere_proctoring_extend_settings_navigation(navigation_node $navigationnode, $context) {
-    $keys = $navigationnode->get_children_key_list();
-    $beforekey = null;
-    $i = array_search('modedit', $keys);
-    if ($i === false && array_key_exists(0, $keys)) {
-        $beforekey = $keys[0];
-    } else if (array_key_exists($i + 1, $keys)) {
-        $beforekey = $keys[$i + 1];
-    }
-
-    // Show only an enabled quiz report to teachers who can view this quiz's reports.
-    if ($context instanceof \context_module &&
-            has_capability('mod/quiz:viewreports', $context)) {
-        $cm = get_coursemodule_from_id('quiz', $context->instanceid, 0, false, IGNORE_MISSING);
-        if ($cm && get_config('local_kopere_proctoring', "kopere_proctoring_enabled_{$cm->id}")) {
-            $reportnode = navigation_node::create(
-                get_string('report_title', 'local_kopere_proctoring'),
-                new moodle_url('/local/kopere_proctoring/report.php', ['cmid' => $cm->id]),
-                navigation_node::TYPE_SETTING, null, 'kopere_proctoring_report',
-                new pix_icon('i/report', '')
-            );
-            $navigationnode->add_node($reportnode, $beforekey);
-        }
-    }
-
-    // Keep the independent unlock interface and its stricter write permission.
-    if ($context instanceof \context_module &&
-            has_capability('mod/quiz:viewreports', $context) &&
-            has_capability('local/kopere_proctoring:unlockattempts', $context)) {
-        $cm = get_coursemodule_from_id('quiz', $context->instanceid, 0, false, IGNORE_MISSING);
-        if ($cm && get_config('local_kopere_proctoring', "kopere_proctoring_enabled_{$cm->id}")) {
-            $unlocknode = navigation_node::create(
-                get_string('unlock_page_title', 'local_kopere_proctoring'),
-                new moodle_url('/local/kopere_proctoring/blocked-attempts.php', ['cmid' => $cm->id]),
-                navigation_node::TYPE_SETTING, null, 'kopere_proctoring_unlock'
-            );
-            $navigationnode->add_node($unlocknode, $beforekey);
-        }
-    }
+    \local_kopere_proctoring\quiz_navigation::extend($navigationnode, $context);
 
     $libs = glob(__DIR__ . "/policy/*/lib.php");
     foreach ($libs as $lib) {

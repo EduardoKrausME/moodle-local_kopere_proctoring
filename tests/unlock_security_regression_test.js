@@ -11,7 +11,7 @@ const form = read("templates/blocked_attempts.mustache");
 const xml = read("db/install.xml");
 const upgrade = read("db/upgrade.php");
 const privacy = read("classes/privacy/provider.php");
-const navigation = read("lib.php");
+const navigation = read("classes/quiz_navigation.php");
 const access = read("db/access.php");
 const version = read("version.php");
 const violations = read("classes/external/record_violation.php");
@@ -43,7 +43,8 @@ assert.match(form, /method="post"/);
 assert.match(form, /name="sesskey"/);
 assert.match(form, /name="attemptid"/);
 assert.match(form, /name="reason".*minlength="10".*maxlength="255"/);
-assert.match(navigation, /blocked-attempts\.php/);
+assert.match(navigation, /has_capability\("local\/kopere_proctoring:unlockattempts", \$context\)/);
+assert.match(navigation, /"unlock_page_title",\s*"blocked-attempts\.php"/);
 assert.match(xml, /TABLE NAME="local_kopere_proctoring_unlock"/);
 assert.match(upgrade, /2026111901/);
 // Upgrades after the unlock release must not fail this historical security test.
