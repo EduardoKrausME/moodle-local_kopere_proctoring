@@ -82,11 +82,15 @@ final class quiz_navigation_test extends advanced_testcase {
             ["modedit", "kopere_proctoring_report", "kopere_proctoring_unlock", "other"],
             array_values($module->get_children_key_list())
         );
-        foreach (["kopere_proctoring_report" => "report.php", "kopere_proctoring_unlock" => "blocked-attempts.php"] as
-                $key => $script) {
+        $links = [
+            "kopere_proctoring_report" => ["report.php", "report_title"],
+            "kopere_proctoring_unlock" => ["blocked-attempts.php", "unlock_page_title"],
+        ];
+        foreach ($links as $key => [$script, $label]) {
             $this->assertFalse((bool)$root->get($key));
             $node = $module->get($key, navigation_node::TYPE_SETTING);
             $this->assertInstanceOf(navigation_node::class, $node);
+            $this->assertSame(get_string($label, "local_kopere_proctoring"), $node->text);
             $this->assertSame(
                 (new moodle_url("/local/kopere_proctoring/" . $script, ["cmid" => $quiz->cmid]))->out(false),
                 $node->action->out(false)

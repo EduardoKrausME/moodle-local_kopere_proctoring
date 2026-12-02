@@ -24,6 +24,14 @@ assert.match(en, /\$string\['userdata_nav'\]\s*=\s*'User data';/);
 assert.match(pt, /\$string\['userdata_nav'\]\s*=\s*'Dados do usuário';/);
 assert.match(userdata, /\$PAGE->navbar->add\(get_string\('userdata_nav', 'local_kopere_proctoring'\)\)/);
 
-assert.match(lib, /get_string\('report_title', 'local_kopere_proctoring'\)/);
-assert.match(lib, /get_string\('unlock_page_title', 'local_kopere_proctoring'\)/);
+const quizNavigation = read("classes/quiz_navigation.php");
+assert.match(lib, /quiz_navigation::extend\(\$navigationnode, \$context\)/);
+assert.match(quizNavigation, /"kopere_proctoring_report",\s*"report_title",\s*"report\.php"/);
+assert.match(quizNavigation, /"kopere_proctoring_unlock",\s*"unlock_page_title",\s*"blocked-attempts\.php"/);
+assert.match(quizNavigation, /get_string\(\$label, "local_kopere_proctoring"\)/);
+for (const key of ["report_title", "unlock_page_title"]) {
+    for (const language of [en, pt]) {
+        assert.ok(language.includes("$string['" + key + "']"), "Missing translation: " + key);
+    }
+}
 console.log("Profile content translations, existing URL and reporting navigation regressions passed.");
